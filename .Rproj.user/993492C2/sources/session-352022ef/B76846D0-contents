@@ -1,0 +1,169 @@
+
+# ==============================================================================
+# SCRIPT: ORGANIZADOR DE GENOMAS (de los archivos descargados desde Phytozome)
+# ==============================================================================
+
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(fs, tidyverse, R.utils)
+
+# 1. RUTAS MAESTRAS
+# ==============================================================================
+base_dir   <- "E:/MAESTRIA2/prom_analisis_basico/data"
+origen_dir <- fs::path(base_dir, "Phytozome_bruto")
+dest_dir   <- fs::path(base_dir, "Genomas")
+
+if(!dir_exists(origen_dir)) stop("❌ No existe la carpeta con los archivos brutos: ", origen_dir)
+if(!dir_exists(dest_dir)) dir_create(dest_dir)
+
+# 2. TABLA DE MAPEO (Especie | Nombre Local | Nombre Original)
+# ==============================================================================
+plan_maestro <- tribble(
+  ~especie, ~nombre_local, ~archivo_original,
+  "A.hypogaea_v1.0", "anotacion.gff3.gz", "Ahypogaea_530_v1.0.gene.gff3.gz",
+  "A.hypogaea_v1.0", "genoma.fa.gz",     "Ahypogaea_530_v1.0.softmasked.fa.gz",
+  "A.hypogaea_v1.0", "proteinas.fa.gz",  "Ahypogaea_530_v1.0.protein_primaryTranscriptOnly.fa.gz",
+  "A.hypogaea_v1.0", "transcritos_primarios.fa.gz", "Ahypogaea_530_v1.0.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "A.thaliana_Araport11", "anotacion.gff3.gz", "Athaliana_447_Araport11.gene.gff3.gz",
+  "A.thaliana_Araport11", "genoma.fa.gz",     "Athaliana_447_TAIR10.fa.gz",
+  "A.thaliana_Araport11", "proteinas.fa.gz",  "Athaliana_447_Araport11.protein_primaryTranscriptOnly.fa.gz",
+  "A.thaliana_Araport11", "transcritos_primarios.fa.gz", "Athaliana_447_Araport11.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "C.arietinum_v1.0", "anotacion.gff3.gz", "Carietinum_492_v1.0.gene.gff3.gz",
+  "C.arietinum_v1.0", "genoma.fa.gz",     "Carietinum_492_v1.0.softmasked.fa.gz",
+  "C.arietinum_v1.0", "proteinas.fa.gz",  "Carietinum_492_v1.0.protein_primaryTranscriptOnly.fa.gz",
+  "C.arietinum_v1.0", "transcritos_primarios.fa.gz", "Carietinum_492_v1.0.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "C.canadensis_V3.1", "anotacion.gff3.gz", "Ccanadensis_705_V3.1.gene.gff3.gz",
+  "C.canadensis_V3.1", "genoma.fa.gz",     "Ccanadensis_705_V3.0.softmasked.fa.gz",
+  "C.canadensis_V3.1", "proteinas.fa.gz",  "Ccanadensis_705_V3.1.protein_primaryTranscriptOnly.fa.gz",
+  "C.canadensis_V3.1", "transcritos_primarios.fa.gz", "Ccanadensis_705_V3.1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "C.sativus_v1.0", "anotacion.gff3.gz", "Csativus_122_v1.0.gene.gff3.gz",
+  "C.sativus_v1.0", "genoma.fa.gz",     "Csativus_122_v1.softmasked.fa.gz",
+  "C.sativus_v1.0", "proteinas.fa.gz",  "Csativus_122_v1.0.protein_primaryTranscriptOnly.fa.gz",
+  "C.sativus_v1.0", "transcritos_primarios.fa.gz", "Csativus_122_v1.0.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "F.vesca_v4.0.a2", "anotacion.gff3.gz", "Fvesca_677_v4.0.a2.gene.gff3.gz",
+  "F.vesca_v4.0.a2", "genoma.fa.gz",     "Fvesca_677_v4.0.a1.softmasked.fa.gz",
+  "F.vesca_v4.0.a2", "proteinas.fa.gz",  "Fvesca_677_v4.0.a2.protein_primaryTranscriptOnly.fa.gz",
+  "F.vesca_v4.0.a2", "transcritos_primarios.fa.gz", "Fvesca_677_v4.0.a2.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "G.max_Wm82.a4.v1", "anotacion.gff3.gz", "Gmax_508_Wm82.a4.v1.gene.gff3.gz",
+  "G.max_Wm82.a4.v1", "genoma.fa.gz",     "Gmax_508_v4.0.softmasked.fa.gz",
+  "G.max_Wm82.a4.v1", "proteinas.fa.gz",  "Gmax_508_Wm82.a4.v1.protein_primaryTranscriptOnly.fa.gz",
+  "G.max_Wm82.a4.v1", "transcritos_primarios.fa.gz", "Gmax_508_Wm82.a4.v1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "L.japonicus_Lj1.0v1", "anotacion.gff3.gz", "Ljaponicus_571_Lj1.0v1.gene.gff3.gz",
+  "L.japonicus_Lj1.0v1", "genoma.fa.gz",     "Ljaponicus_571_Lj1.0.fa.gz",
+  "L.japonicus_Lj1.0v1", "proteinas.fa.gz",  "Ljaponicus_571_Lj1.0v1.protein_primaryTranscriptOnly.fa.gz",
+  "L.japonicus_Lj1.0v1", "transcritos_primarios.fa.gz", "Ljaponicus_571_Lj1.0v1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "M.truncatula_Mt4.0v1", "anotacion.gff3.gz", "Mtruncatula_285_Mt4.0v1.gene.gff3.gz",
+  "M.truncatula_Mt4.0v1", "genoma.fa.gz",     "Mtruncatula_285_Mt4.0.softmasked.fa.gz",
+  "M.truncatula_Mt4.0v1", "proteinas.fa.gz",  "Mtruncatula_285_Mt4.0v1.protein_primaryTranscriptOnly.fa.gz",
+  "M.truncatula_Mt4.0v1", "transcritos_primarios.fa.gz", "Mtruncatula_285_Mt4.0v1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "O.sativa_v7.0", "anotacion.gff3.gz", "Osativa_323_v7.0.gene.gff3.gz",
+  "O.sativa_v7.0", "genoma.fa.gz",     "Osativa_323_v7.0.softmasked.fa.gz",
+  "O.sativa_v7.0", "proteinas.fa.gz",  "Osativa_323_v7.0.protein_primaryTranscriptOnly.fa.gz",
+  "O.sativa_v7.0", "transcritos_primarios.fa.gz", "Osativa_323_v7.0.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "P.lunatus_V1", "anotacion.gff3.gz", "Plunatus_563_V1.gene.gff3.gz",
+  "P.lunatus_V1", "genoma.fa.gz",     "Plunatus_563_V1.fa.gz",
+  "P.lunatus_V1", "proteinas.fa.gz",  "Plunatus_563_V1.protein_primaryTranscriptOnly.fa.gz",
+  "P.lunatus_V1", "transcritos_primarios.fa.gz", "Plunatus_563_V1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "P.persica_v2.1", "anotacion.gff3.gz", "Ppersica_298_v2.1.gene.gff3.gz",
+  "P.persica_v2.1", "genoma.fa.gz",     "Ppersica_298_v2.0.softmasked.fa.gz",
+  "P.persica_v2.1", "proteinas.fa.gz",  "Ppersica_298_v2.1.protein_primaryTranscriptOnly.fa.gz",
+  "P.persica_v2.1", "transcritos_primarios.fa.gz", "Ppersica_298_v2.1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "P.vulgaris_v2.1", "anotacion.gff3.gz", "Pvulgaris_442_v2.1.gene.gff3.gz",
+  "P.vulgaris_v2.1", "genoma.fa.gz",     "Pvulgaris_442_v2.0.softmasked.fa.gz",
+  "P.vulgaris_v2.1", "proteinas.fa.gz",  "Pvulgaris_442_v2.1.protein_primaryTranscriptOnly.fa.gz",
+  "P.vulgaris_v2.1", "transcritos_primarios.fa.gz", "Pvulgaris_442_v2.1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "Q.rubra_v2.1", "anotacion.gff3.gz", "Qrubra_687_v2.1.gene.gff3.gz",
+  "Q.rubra_v2.1", "genoma.fa.gz",     "Qrubra_687_v2.0.softmasked.fa.gz",
+  "Q.rubra_v2.1", "proteinas.fa.gz",  "Qrubra_687_v2.1.protein_primaryTranscriptOnly.fa.gz",
+  "Q.rubra_v2.1", "transcritos_primarios.fa.gz", "Qrubra_687_v2.1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "R.argutus_v1.2", "anotacion.gff3.gz", "Rargutus_840_v1.2.gene.gff3.gz",
+  "R.argutus_v1.2", "genoma.fa.gz",     "Rargutus_840_v1.2.softmasked.fa.gz",
+  "R.argutus_v1.2", "proteinas.fa.gz",  "Rargutus_840_v1.2.protein_primaryTranscriptOnly.fa.gz",
+  "R.argutus_v1.2", "transcritos_primarios.fa.gz", "Rargutus_840_v1.2.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "T.repens_1.0", "anotacion.gff3.gz", "Trepens_865_1.0.gene.gff3.gz",
+  "T.repens_1.0", "genoma.fa.gz",     "Trepens_865_1.0.softmasked.fa.gz",
+  "T.repens_1.0", "proteinas.fa.gz",  "Trepens_865_1.0.protein_primaryTranscriptOnly.fa.gz",
+  "T.repens_1.0", "transcritos_primarios.fa.gz", "Trepens_865_1.0.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "V.unguiculata_v1.2", "anotacion.gff3.gz", "Vunguiculata_540_v1.2.gene.gff3.gz",
+  "V.unguiculata_v1.2", "genoma.fa.gz",     "Vunguiculata_540_v1.0.softmasked.fa.gz",
+  "V.unguiculata_v1.2", "proteinas.fa.gz",  "Vunguiculata_540_v1.2.protein_primaryTranscriptOnly.fa.gz",
+  "V.unguiculata_v1.2", "transcritos_primarios.fa.gz", "Vunguiculata_540_v1.2.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "V.vinifera_v2.1", "anotacion.gff3.gz", "Vvinifera_457_v2.1.gene.gff3.gz",
+  "V.vinifera_v2.1", "genoma.fa.gz",     "Vvinifera_457_Genoscope.12X.fa.gz",
+  "V.vinifera_v2.1", "proteinas.fa.gz",  "Vvinifera_457_v2.1.protein_primaryTranscriptOnly.fa.gz",
+  "V.vinifera_v2.1", "transcritos_primarios.fa.gz", "Vvinifera_457_v2.1.transcript_primaryTranscriptOnly.fa.gz",
+  
+  "Z.mays_v5.0.55", "anotacion.gff3.gz", "Zmays_833_Zm-B73-REFERENCE-NAM-5.0.55.gene.gff3.gz",
+  "Z.mays_v5.0.55", "genoma.fa.gz",     "Zmays_833_Zm-B73-REFERENCE-NAM-5.0.softmasked.fa.gz",
+  "Z.mays_v5.0.55", "proteinas.fa.gz",  "Zmays_833_Zm-B73-REFERENCE-NAM-5.0.55.protein_primaryTranscriptOnly.fa.gz",
+  "Z.mays_v5.0.55", "transcritos_primarios.fa.gz", "Zmays_833_Zm-B73-REFERENCE-NAM-5.0.55.transcript_primaryTranscriptOnly.fa.gz"
+)
+
+# 3. EJECUCIÓN (COPIA + DESCOMPRESIÓN CONSERVANTE)
+# ==============================================================================
+message("🔍 Escaneando archivos en Phytozome_bruto...")
+todos_los_brutos <- list.files(origen_dir, recursive = TRUE, full.names = TRUE)
+
+plan_final <- plan_maestro %>%
+  mutate(
+    path_origen = map_chr(archivo_original, function(x) {
+      match <- todos_los_brutos[basename(todos_los_brutos) == x]
+      if(length(match) > 0) return(match[1]) else return(NA_character_)
+    }),
+    path_destino_folder = fs::path(dest_dir, especie),
+    path_dest_gz        = fs::path(dest_dir, especie, nombre_local),
+    existe = !is.na(path_origen)
+  )
+
+# Verificar faltantes antes de empezar
+faltantes <- plan_final %>% filter(!existe)
+if(nrow(faltantes) > 0) {
+  message("🚨 ALERTA: No se encontraron ", nrow(faltantes), " archivos.")
+  print(faltantes %>% select(especie, archivo_original))
+  stop("Asegúrate de que todos los archivos estén en Phytozome_bruto.")
+}
+
+message("📦 Copiando y Descomprimiendo (se conservan ambos formatos)...")
+pb <- txtProgressBar(min = 0, max = nrow(plan_final), style = 3)
+
+pwalk(list(plan_final$path_destino_folder, 
+           plan_final$path_origen, 
+           plan_final$path_dest_gz,
+           seq_len(nrow(plan_final))), 
+      function(dir_dest, origen, dest_gz, i) {
+        setTxtProgressBar(pb, i)
+        
+        if(!dir_exists(dir_dest)) dir_create(dir_dest, recurse = TRUE)
+        
+        # 1. Copiar el archivo comprimido (.gz) al destino
+        file_copy(origen, dest_gz, overwrite = TRUE)
+        
+        # 2. Descomprimir el archivo en el destino sin eliminar el .gz
+        # remove = FALSE asegura que el .gz se mantenga.
+        if(str_detect(dest_gz, "\\.gz$")) {
+          R.utils::gunzip(dest_gz, remove = FALSE, overwrite = TRUE)
+        }
+      })
+
+close(pb)
+message("\n🏆 ¡ÉXITO! Carpetas listas con versiones .gz y planos en: data/Genomas")
+
+
+
+

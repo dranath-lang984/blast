@@ -1,0 +1,96 @@
+
+================================================================================ 
+
+DOCUMENTACION: EXTRACCION MASIVA DE SECUENCIAS (QUERY)
+================================================================================
+
+SCRIPT:       01_Extraer_Queries_Smart.R
+AUTOR:        Laboratorio Genomica Funcional de Leguminosas
+FECHA:        08-02-2026
+DEPENDENCIAS: Biostrings, fs, tidyverse, janitor, rstudioapi
+
+================================================================================
+1. DESCRIPCION GENERAL
+================================================================================
+Este script automatiza la extraccion de secuencias de proteinas especificas a 
+partir de los proteomas completos almacenados en el repositorio local 
+(carpeta 'data/Genomas').
+
+CARACTERISTICAS PRINCIPALES:
+   * Portabilidad Inteligente: El script detecta automaticamente la carpeta raiz 
+     del proyecto basandose en la ubicacion del archivo CSV de entrada.
+   * Eficiencia: Utiliza procesamiento por lotes. Carga el genoma de una especie 
+     una sola vez para extraer todos sus genes, ahorrando memoria y tiempo.
+   * Compatibilidad: Lee archivos comprimidos (.gz) y descomprimidos (.fa).
+
+================================================================================
+2. REQUISITOS DE ENTRADA (INPUT)
+================================================================================
+El script requiere un archivo CSV (.csv) que se selecciona mediante una ventana 
+emergente al iniciar.
+
+FORMATO DEL CSV:
+El archivo debe tener, como minimo, dos columnas: 'GeneID' y 'Especie'.
+El script normaliza los nombres, asi que no importan las mayusculas/minusculas.
+
+Ejemplo de estructura:
+
+   GeneID            | Especie                 | Notas
+   ------------------|-------------------------|-------------------
+   AT1G01010         | A.thaliana_Araport11    | Factor de transcripcion
+   Phvul.001G101100  | P.vulgaris_v2.1         | Gen ortologo
+   Medtr1g010200     | M.truncatula_Mt4.0v1    | Version Phytozome
+
+[!] NOTA IMPORTANTE:
+El valor en la columna 'Especie' debe coincidir EXACTAMENTE con el nombre de 
+la carpeta correspondiente dentro de 'data/Genomas/'.
+   - CORRECTO:   P.vulgaris_v2.1
+   - INCORRECTO: Frijol, Phaseolus, P.vulgaris (sin version)
+
+================================================================================
+3. LOGICA DE FUNCIONAMIENTO
+================================================================================
+1. Seleccion: El usuario elige el archivo .csv.
+2. Autodeteccion: El script busca la carpeta 'data/Genomas' basandose en la 
+   ubicacion del CSV para entender donde esta el proyecto.
+3. Agrupamiento: Los genes se ordenan por especie.
+4. Extraccion:
+   - Se carga el archivo 'proteinas.fa.gz' de la Especie X.
+   - Se buscan los IDs usando coincidencia exacta al inicio del nombre.
+   - Se extrae la secuencia de aminoacidos.
+5. Escritura: Se guarda cada secuencia individualmente (.fasta).
+
+================================================================================
+4. ESTRUCTURA DE SALIDA (OUTPUT)
+================================================================================
+Los resultados se generan automaticamente en la carpeta 'results'.
+Ruta: /results/Proyecto1_Extraer_Queries/{NombreCSV}_{Fecha_Hora}/
+
+Ejemplo:
+   results/
+    +-- Proyecto1_Extraer_Queries/
+         +-- Lista_Genes_Candidatos_20260208_143000/
+              +-- AT1G01010_Query.fasta
+              +-- Phvul.001G101100_Query.fasta
+
+================================================================================
+5. SOLUCION DE PROBLEMAS (TROUBLESHOOTING)
+================================================================================
+
+ERROR: "El CSV debe tener columnas 'GeneID' y 'Especie'"
+ -> CAUSA: Los encabezados del Excel no son claros.
+ -> SOLUCION: Renombra las columnas a 'GeneID' y 'Especie'.
+
+ADVERTENCIA: "Falta genoma para: [NombreEspecie]"
+ -> CAUSA: El nombre en el CSV no coincide con la carpeta en 'data/Genomas'.
+ -> SOLUCION: Revisa el nombre de la carpeta y corrigelo en el CSV.
+
+ERROR: "No se encuentra la estructura 'data/Genomas'"
+ -> CAUSA: El CSV esta guardado fuera de la carpeta del proyecto (ej. Descargas).
+ -> SOLUCION: Mueve el CSV dentro de tu carpeta de proyecto o selecciona la 
+    carpeta raiz manualmente cuando el script lo pida.
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================
+

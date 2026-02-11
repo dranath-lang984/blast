@@ -1,0 +1,694 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+
+\section{Registro\_de\_Datos\_para\_la\_Estandarización}\label{registro_de_datos_para_la_estandarizaciuxf3n}
+
+\subparagraph{\texorpdfstring{\textbf{Proyecto:} Obtención de Datos
+Crudos de
+Genomas}{Proyecto: Obtención de Datos Crudos de Genomas}}\label{proyecto-obtenciuxf3n-de-datos-crudos-de-genomas}
+
+\subparagraph{\texorpdfstring{\textbf{Objetivo:} En este archivo
+\texttt{Registro\_de\_Datos\_para\_la\_Estandarización.md} se explica
+detalladamente los pasos a seguir para descargar y renombrar los
+archivos crudos de los genomas de distintas plantas. De esta manera, se
+estandarizan los nombres y rutas de los archivos, lo cual asegura la
+reproducibilidad y eficiencia en la aplicacion de scripts masivos
+posteriores.}{Objetivo: En este archivo Registro\_de\_Datos\_para\_la\_Estandarización.md se explica detalladamente los pasos a seguir para descargar y renombrar los archivos crudos de los genomas de distintas plantas. De esta manera, se estandarizan los nombres y rutas de los archivos, lo cual asegura la reproducibilidad y eficiencia en la aplicacion de scripts masivos posteriores.}}\label{objetivo-en-este-archivo-registro_de_datos_para_la_estandarizaciuxf3n.md-se-explica-detalladamente-los-pasos-a-seguir-para-descargar-y-renombrar-los-archivos-crudos-de-los-genomas-de-distintas-plantas.-de-esta-manera-se-estandarizan-los-nombres-y-rutas-de-los-archivos-lo-cual-asegura-la-reproducibilidad-y-eficiencia-en-la-aplicacion-de-scripts-masivos-posteriores.}
+
+\subparagraph{\texorpdfstring{\textbf{Autor:} Laboratorio Genomica
+Funcional de
+Leguminosas}{Autor: Laboratorio Genomica Funcional de Leguminosas}}\label{autor-laboratorio-genomica-funcional-de-leguminosas}
+
+\subparagraph{\texorpdfstring{\textbf{Fuente de Datos:}
+\href{https://phytozome-next.jgi.doe.gov/}{Phytozome v13/v14 para todas
+las especies}
+\href{https://medicago.toulouse.inra.fr/MtrunA17r5.0-ANR/}{INRAE solo
+para \emph{Medicago truncatula
+A17}}}{Fuente de Datos: Phytozome v13/v14 para todas las especies INRAE solo para Medicago truncatula A17}}\label{fuente-de-datos-phytozome-v13v14-para-todas-las-especies-inrae-solo-para-medicago-truncatula-a17}
+
+\subparagraph{\texorpdfstring{\textbf{Última Actualización:}
+06-02-2026}{Última Actualización: 06-02-2026}}\label{uxfaltima-actualizaciuxf3n-06-02-2026}
+
+\begin{quote}
+\section{Protocolo}\label{protocolo}
+\end{quote}
+
+\subsection{~ 1. Descarga de Datos}\label{descarga-de-datos}
+
+\paragraph{~~~ a) Datos crudos de cada
+genoma:}\label{a-datos-crudos-de-cada-genoma}
+
+\subparagraph{\texorpdfstring{~~~~~~ Se descargan manualmente de
+\href{https://phytozome-next.jgi.doe.gov/}{Phytozome} (o repositorios
+alternos como
+\href{https://medicago.toulouse.inra.fr/MtrunA17r5.0-ANR/}{INRAE} para
+\textbf{\emph{A17}}). Se deben descargar cuatro tipos de archivos crudos
+por cada genoma. A continuación se explica el propósito de cada uno,
+basado en su contenido y
+aplicaciones.}{~~~~~~ Se descargan manualmente de Phytozome (o repositorios alternos como INRAE para A17). Se deben descargar cuatro tipos de archivos crudos por cada genoma. A continuación se explica el propósito de cada uno, basado en su contenido y aplicaciones.}}\label{se-descargan-manualmente-de-phytozome-o-repositorios-alternos-como-inrae-para-a17.-se-deben-descargar-cuatro-tipos-de-archivos-crudos-por-cada-genoma.-a-continuaciuxf3n-se-explica-el-propuxf3sito-de-cada-uno-basado-en-su-contenido-y-aplicaciones.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subparagraph{\texorpdfstring{~~~~~~~ Archivos renombrados como
+\texttt{anotacion.gff3.gz}}{~~~~~~~ Archivos renombrados como anotacion.gff3.gz}}\label{archivos-renombrados-como-anotacion.gff3.gz}
+
+\begin{itemize}
+\tightlist
+\item
+  Contienen la \textbf{anotación estructural y funcional} del genoma en
+  formato \textbf{GFF3} (\emph{General Feature Format 3}).\\
+\item
+  Incluye metadatos de:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Posicion de \emph{genes}, \emph{exones}, \emph{regiones codificantes
+    (CDS)}, \emph{transcritos (mRNA)}\\
+  \item
+    Identificadores de genes (locus) y nombres funcionales\\
+  \item
+    Términos \emph{GO (Gene Ontology)}\\
+  \item
+    Dominios proteicos (\emph{PFAM})\\
+  \end{itemize}
+\item
+  Aplicacion:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Mapear la arquitectura genómica\\
+  \item
+    Realizar análisis funcional
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subparagraph{\texorpdfstring{~~~~~~~ Archivos renombrados como
+\texttt{genoma.fa.gz}}{~~~~~~~ Archivos renombrados como genoma.fa.gz}}\label{archivos-renombrados-como-genoma.fa.gz}
+
+\begin{itemize}
+\tightlist
+\item
+  Contienen la \textbf{secuencia íntegra del genoma} en formato
+  \textbf{FASTA} (típicamente en \emph{softmasked}).\\
+\item
+  Incluye:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Todos los cromosomas y scaffolds
+  \item
+    Intrones, exones\\
+  \item
+    Regiones intergénicas\\
+  \end{itemize}
+\item
+  Aplicacion:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Extraer subsecuencias específicas por coordenadas (como las regiones
+    promotoras)
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subparagraph{\texorpdfstring{~~~~~~~ Archivos renombrados como
+\texttt{proteinas.fa.gz}}{~~~~~~~ Archivos renombrados como proteinas.fa.gz}}\label{archivos-renombrados-como-proteinas.fa.gz}
+
+\begin{itemize}
+\tightlist
+\item
+  Contienen las \textbf{secuencias aminoacídicas de proteínas} en
+  formato \textbf{FASTA}.\\
+\item
+  Incluye:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Transcritos principales (sin isoformas alternativos)\\
+  \item
+    IDs y descripciones funcionales\\
+  \end{itemize}
+\item
+  Aplicacion:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Análisis de similitud evolutiva a nivel aminoácido (\emph{BLASTp})\\
+  \item
+    Construcción de árboles filogenéticos (\emph{PhyML})\\
+  \item
+    Análisis de dominios (\emph{HMMER})
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subparagraph{\texorpdfstring{~~~~~~~ Archivos renombrados como
+\texttt{transcritos\_primarios.fa.gz}}{~~~~~~~ Archivos renombrados como transcritos\_primarios.fa.gz}}\label{archivos-renombrados-como-transcritos_primarios.fa.gz}
+
+\begin{itemize}
+\tightlist
+\item
+  Contienen las \textbf{secuencias nucleotídicas de transcritos
+  primarios maduros} en formato \textbf{FASTA}.\\
+\item
+  Incluye:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Transcritos principales codificantes (\emph{cDNA}, con exones
+    spliced y UTRs)
+  \end{itemize}
+\item
+  Aplicaciones:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Análisis de similitud a nivel nucleotídico (\emph{BLASTn})\\
+  \item
+    Alineamientos de secuencias (\emph{Clustal Omega})
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{~~~ b) Almacenamiento en un directorio
+especifico}\label{b-almacenamiento-en-un-directorio-especifico}
+
+\subparagraph{\texorpdfstring{~~~~~~ Estos archivos se almacenan
+en\texttt{data/Phytozome\_bruto} y \textbf{no se deben modificar} los
+nombres originales para preservar la trazabilidad y asegurar la
+coincidencia de las rutas utilizadas por el script
+\texttt{ATE\_ORGANIZADOR\_DE\_GENOMAS.R} que se encarga de renombrar
+estos archivos para su posterior uso en script masivos y
+reproducibles.}{~~~~~~ Estos archivos se almacenan endata/Phytozome\_bruto y no se deben modificar los nombres originales para preservar la trazabilidad y asegurar la coincidencia de las rutas utilizadas por el script ATE\_ORGANIZADOR\_DE\_GENOMAS.R que se encarga de renombrar estos archivos para su posterior uso en script masivos y reproducibles.}}\label{estos-archivos-se-almacenan-endataphytozome_bruto-y-no-se-deben-modificar-los-nombres-originales-para-preservar-la-trazabilidad-y-asegurar-la-coincidencia-de-las-rutas-utilizadas-por-el-script-ate_organizador_de_genomas.r-que-se-encarga-de-renombrar-estos-archivos-para-su-posterior-uso-en-script-masivos-y-reproducibles.}
+
+\textbf{Nota:} Para verificar que se estan descargando los archivos
+correctos se debe de consultar la tabla y buscar los archivos con los
+cuatro nombres exactos para cada genoma de interes que se deben
+descargar.
+
+\textbf{Nota:} Bajo ninguna circunstancia edite manualmente los archivos
+dentro de \texttt{data/Phytozome\_bruto}o \texttt{data/Genomas}, evite
+abrir los archivos para evitar corrupcion de los datos
+
+\subsection{~ 2. Estructura de
+Directorios}\label{estructura-de-directorios}
+
+\subparagraph{\texorpdfstring{~~~~~~ El script
+\texttt{data/ATE\_ORGANIZADOR\_DE\_GENOMAS.R} genera en
+\texttt{data/Genomas/} lo la siguiente
+estructura:}{~~~~~~ El script data/ATE\_ORGANIZADOR\_DE\_GENOMAS.R genera en data/Genomas/ lo la siguiente estructura:}}\label{el-script-dataate_organizador_de_genomas.r-genera-en-datagenomas-lo-la-siguiente-estructura}
+
+/data/Genomas/\{Especie por ejemplo A.hypogaea\_v1.0\}/\\
+├── anotacion.gff3.gz\\
+├── anotacion.gff3\\
+├── genoma.fa.gz\\
+├── genoma.fa\\
+├── proteinas.fa.gz\\
+├── proteinas.fa\\
+├── transcritos\_primarios.fa.gz\\
+└── transcritos\_primarios.fa
+
+\textbf{Nota:} En la columna ``Ruta y Nombre Estandarizado (Final)'', se
+lista la versión \texttt{.gz}, pero el sistema también contiene la
+versión descomprimida (\texttt{.fa} o \texttt{.gff3}) en la misma ruta.
+
+\subsection{~ 3. Tabla de Mapeo
+(Trazabilidad)}\label{tabla-de-mapeo-trazabilidad}
+
+\subparagraph{~~~~~~ La siguiente tabla relaciona el nombre
+estandarizado utilizado en los scripts de análisis con el archivo
+original de Phytozome (versión específica). Incluye el tipo de
+transcritos primarios para completitud. La columna ``Versión Detectada''
+(chequeada el 06-02-2026) indica la versión usada y nota updates
+potenciales para refrescar
+datos.}\label{la-siguiente-tabla-relaciona-el-nombre-estandarizado-utilizado-en-los-scripts-de-anuxe1lisis-con-el-archivo-original-de-phytozome-versiuxf3n-especuxedfica.-incluye-el-tipo-de-transcritos-primarios-para-completitud.-la-columna-versiuxf3n-detectada-chequeada-el-06-02-2026-indica-la-versiuxf3n-usada-y-nota-updates-potenciales-para-refrescar-datos.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1553}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0776}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2466}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2831}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1826}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0548}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Carpeta (Especie/Version)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tipo de Archivo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ruta y Nombre Estandarizado de los Datos Crudos
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nombre Original del Archivo (Fuente)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Versión del archivo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fuente
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{A.hypogaea\_v1.0} & Anotación &
+\texttt{Genomas/A.hypogaea\_v1.0/anotacion.gff3.gz} &
+\texttt{Ahypogaea\_530\_v1.0.gene.gff3.gz} & \emph{Arachis hypogaea
+v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ahypogaea&expanded=530&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/A.hypogaea\_v1.0/genoma.fa.gz} &
+\texttt{Ahypogaea\_530\_v1.0.softmasked.fa.gz} & \emph{Arachis hypogaea
+v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ahypogaea&expanded=530&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/A.hypogaea\_v1.0/proteinas.fa.gz} &
+\texttt{Ahypogaea\_530\_v1.0.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Arachis hypogaea v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ahypogaea&expanded=530&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/A.hypogaea\_v1.0/transcritos\_primarios.fa.gz} &
+\texttt{Ahypogaea\_530\_v1.0.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Arachis hypogaea v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ahypogaea&expanded=530&phytozome_version=14}{Phytozome} \\
+\textbf{A.thaliana\_Araport11} & Anotación &
+\texttt{Genomas/A.thaliana\_Araport11/anotacion.gff3.gz} &
+\texttt{Athaliana\_447\_Araport11.gene.gff3.gz} & \emph{Arabidopsis
+thaliana Araport11} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Athaliana&phytozome_version=14&expanded=Phytozome-447}{Phytozome} \\
+& Genoma & \texttt{Genomas/A.thaliana\_Araport11/genoma.fa.gz} &
+\texttt{Athaliana\_447\_TAIR10.fa.gz} & \emph{Arabidopsis thaliana
+Araport11} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Athaliana&phytozome_version=14&expanded=Phytozome-447}{Phytozome} \\
+& Proteínas & \texttt{Genomas/A.thaliana\_Araport11/proteinas.fa.gz} &
+\texttt{Athaliana\_447\_Araport11.protein\_primaryTranscriptOnly.fa.gz}
+& \emph{Arabidopsis thaliana Araport11} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Athaliana&phytozome_version=14&expanded=Phytozome-447}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/A.thaliana\_Araport11/transcritos\_primarios.fa.gz} &
+\texttt{Athaliana\_447\_Araport11.transcript\_primaryTranscriptOnly.fa.gz}
+& \emph{Arabidopsis thaliana Araport11} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Athaliana&phytozome_version=14&expanded=Phytozome-447}{Phytozome} \\
+\textbf{C.arietinum\_v1.0} & Anotación &
+\texttt{Genomas/C.arietinum\_v1.0/anotacion.gff3.gz} &
+\texttt{Carietinum\_492\_v1.0.gene.gff3.gz} & \emph{Cicer arietinum
+v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Carietinum&phytozome_version=14&expanded=Phytozome-492}{Phytozome} \\
+& Genoma & \texttt{Genomas/C.arietinum\_v1.0/genoma.fa.gz} &
+\texttt{Carietinum\_492\_v1.0.softmasked.fa.gz} & \emph{Cicer arietinum
+v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Carietinum&phytozome_version=14&expanded=Phytozome-492}{Phytozome} \\
+& Proteínas & \texttt{Genomas/C.arietinum\_v1.0/proteinas.fa.gz} &
+\texttt{Carietinum\_492\_v1.0.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Cicer arietinum v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Carietinum&phytozome_version=14&expanded=Phytozome-492}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/C.arietinum\_v1.0/transcritos\_primarios.fa.gz} &
+\texttt{Carietinum\_492\_v1.0.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Cicer arietinum v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Carietinum&phytozome_version=14&expanded=Phytozome-492}{Phytozome} \\
+\textbf{C.canadensis\_V3.1} & Anotación &
+\texttt{Genomas/C.canadensis\_V3.1/anotacion.gff3.gz} &
+\texttt{Ccanadensis\_705\_V3.1.gene.gff3.gz} & \emph{Cercis canadensis
+V3.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ccanadensis&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/C.canadensis\_V3.1/genoma.fa.gz} &
+\texttt{Ccanadensis\_705\_V3.0.softmasked.fa.gz} & \emph{Cercis
+canadensis V3.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ccanadensis&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/C.canadensis\_V3.1/proteinas.fa.gz} &
+\texttt{Ccanadensis\_705\_V3.1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Cercis canadensis V3.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ccanadensis&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/C.canadensis\_V3.1/transcritos\_primarios.fa.gz} &
+\texttt{Ccanadensis\_705\_V3.1.transcript\_primaryTranscriptOnly.fa.gz}
+& \emph{Cercis canadensis V3.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ccanadensis&phytozome_version=14}{Phytozome} \\
+\textbf{C.sativus\_v1.0} & Anotación &
+\texttt{Genomas/C.sativus\_v1.0/anotacion.gff3.gz} &
+\texttt{Csativus\_122\_v1.0.gene.gff3.gz} & \emph{Cucumis sativus v1.0}
+&
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Csativus&phytozome_version=14&expanded=Phytozome-122}{Phytozome} \\
+& Genoma & \texttt{Genomas/C.sativus\_v1.0/genoma.fa.gz} &
+\texttt{Csativus\_122\_v1.softmasked.fa.gz} & \emph{Cucumis sativus
+v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Csativus&phytozome_version=14&expanded=Phytozome-122}{Phytozome} \\
+& Proteínas & \texttt{Genomas/C.sativus\_v1.0/proteinas.fa.gz} &
+\texttt{Csativus\_122\_v1.0.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Cucumis sativus v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Csativus&phytozome_version=14&expanded=Phytozome-122}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/C.sativus\_v1.0/transcritos\_primarios.fa.gz} &
+\texttt{Csativus\_122\_v1.0.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Cucumis sativus v1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Csativus&phytozome_version=14&expanded=Phytozome-122}{Phytozome} \\
+\textbf{F.vesca\_v4.0.a2} & Anotación &
+\texttt{Genomas/F.vesca\_v4.0.a2/anotacion.gff3.gz} &
+\texttt{Fvesca\_677\_v4.0.a2.gene.gff3.gz} & \emph{Fragaria vesca
+v4.0.a2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Fvesca&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/F.vesca\_v4.0.a2/genoma.fa.gz} &
+\texttt{Fvesca\_677\_v4.0.a1.softmasked.fa.gz} & \emph{Fragaria vesca
+v4.0.a2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Fvesca&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/F.vesca\_v4.0.a2/proteinas.fa.gz} &
+\texttt{Fvesca\_677\_v4.0.a2.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Fragaria vesca v4.0.a2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Fvesca&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/F.vesca\_v4.0.a2/transcritos\_primarios.fa.gz} &
+\texttt{Fvesca\_677\_v4.0.a2.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Fragaria vesca v4.0.a2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Fvesca&phytozome_version=14}{Phytozome} \\
+\textbf{G.max\_Wm82.a4.v1} & Anotación &
+\texttt{Genomas/G.max\_Wm82.a4.v1/anotacion.gff3.gz} &
+\texttt{Gmax\_508\_Wm82.a4.v1.gene.gff3.gz} & \emph{Glycine max
+Wm82.a4.v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Gmax&expanded=508&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/G.max\_Wm82.a4.v1/genoma.fa.gz} &
+\texttt{Gmax\_508\_v4.0.softmasked.fa.gz} & \emph{Glycine max
+Wm82.a4.v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Gmax&expanded=508&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/G.max\_Wm82.a4.v1/proteinas.fa.gz} &
+\texttt{Gmax\_508\_Wm82.a4.v1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Glycine max Wm82.a4.v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Gmax&expanded=508&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/G.max\_Wm82.a4.v1/transcritos\_primarios.fa.gz} &
+\texttt{Gmax\_508\_Wm82.a4.v1.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Glycine max Wm82.a4.v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Gmax&expanded=508&phytozome_version=14}{Phytozome} \\
+\textbf{L.japonicus\_Lj1.0v1} & Anotación &
+\texttt{Genomas/L.japonicus\_Lj1.0v1/anotacion.gff3.gz} &
+\texttt{Ljaponicus\_571\_Lj1.0v1.gene.gff3.gz} & \emph{Lotus japonicus
+Lj1.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ljaponicus&expanded=571&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/L.japonicus\_Lj1.0v1/genoma.fa.gz} &
+\texttt{Ljaponicus\_571\_Lj1.0.fa.gz} & \emph{Lotus japonicus Lj1.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ljaponicus&expanded=571&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/L.japonicus\_Lj1.0v1/proteinas.fa.gz} &
+\texttt{Ljaponicus\_571\_Lj1.0v1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Lotus japonicus Lj1.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ljaponicus&expanded=571&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/L.japonicus\_Lj1.0v1/transcritos\_primarios.fa.gz} &
+\texttt{Ljaponicus\_571\_Lj1.0v1.transcript\_primaryTranscriptOnly.fa.gz}
+& \emph{Lotus japonicus Lj1.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ljaponicus&expanded=571&phytozome_version=14}{Phytozome} \\
+\textbf{M.truncatula\_A17\_v5.0} & Anotación &
+\texttt{Genomas/M.truncatula\_A17\_v5.0/anotacion.gff3.gz} &
+\texttt{MtrunA17r5.0-ANR-EGN-r1.9.gff3} & \emph{MtrunA17r5.0-ANR} &
+\href{https://medicago.toulouse.inra.fr/MtrunA17r5.0-ANR/}{INRAE} \\
+& Genoma & \texttt{Genomas/M.truncatula\_A17\_v5.0/genoma.fa.gz} &
+\texttt{MtrunA17r5.0-20161119-ANR.genome.fasta} &
+\emph{MtrunA17r5.0-ANR} &
+\href{https://medicago.toulouse.inra.fr/MtrunA17r5.0-ANR/}{INRAE} \\
+& Proteínas & \texttt{Genomas/M.truncatula\_A17\_v5.0/proteinas.fa.gz} &
+\texttt{MtrunA17r5.0-ANR-EGN-r1.9.prot.fasta} & \emph{MtrunA17r5.0-ANR}
+& \href{https://medicago.toulouse.inra.fr/MtrunA17r5.0-ANR/}{INRAE} \\
+& Transcritos &
+\texttt{Genomas/M.truncatula\_A17\_v5.0/transcritos\_primarios.fa.gz} &
+\texttt{MtrunA17r5.0-ANR-EGN-r1.9.mrna.fasta} & \emph{MtrunA17r5.0-ANR}
+& \href{https://medicago.toulouse.inra.fr/MtrunA17r5.0-ANR/}{INRAE} \\
+\textbf{M.truncatula\_Mt4.0v1} & Anotación &
+\texttt{Genomas/M.truncatula\_Mt4.0v1/anotacion.gff3.gz} &
+\texttt{Mtruncatula\_285\_Mt4.0v1.gene.gff3.gz} & \emph{Medicago
+truncatula Mt4.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Mtruncatula&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/M.truncatula\_Mt4.0v1/genoma.fa.gz} &
+\texttt{Mtruncatula\_285\_Mt4.0.softmasked.fa.gz} & \emph{Medicago
+truncatula Mt4.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Mtruncatula&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/M.truncatula\_Mt4.0v1/proteinas.fa.gz} &
+\texttt{Mtruncatula\_285\_Mt4.0v1.protein\_primaryTranscriptOnly.fa.gz}
+& \emph{Medicago truncatula Mt4.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Mtruncatula&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/M.truncatula\_Mt4.0v1/transcritos\_primarios.fa.gz} &
+\texttt{Mtruncatula\_285\_Mt4.0v1.transcript\_primaryTranscriptOnly.fa.gz}
+& \emph{Medicago truncatula Mt4.0v1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Mtruncatula&phytozome_version=14}{Phytozome} \\
+\textbf{O.sativa\_v7.0} & Anotación &
+\texttt{Genomas/O.sativa\_v7.0/anotacion.gff3.gz} &
+\texttt{Osativa\_323\_v7.0.gene.gff3.gz} & \emph{Oryza sativa v7.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Osativa&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/O.sativa\_v7.0/genoma.fa.gz} &
+\texttt{Osativa\_323\_v7.0.softmasked.fa.gz} & \emph{Oryza sativa v7.0}
+&
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Osativa&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/O.sativa\_v7.0/proteinas.fa.gz} &
+\texttt{Osativa\_323\_v7.0.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Oryza sativa v7.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Osativa&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/O.sativa\_v7.0/transcritos\_primarios.fa.gz} &
+\texttt{Osativa\_323\_v7.0.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Oryza sativa v7.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Osativa&phytozome_version=14}{Phytozome} \\
+\textbf{P.lunatus\_V1} & Anotación &
+\texttt{Genomas/P.lunatus\_V1/anotacion.gff3.gz} &
+\texttt{Plunatus\_563\_V1.gene.gff3.gz} & \emph{Phaseolus lunatus V1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Plunatus&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/P.lunatus\_V1/genoma.fa.gz} &
+\texttt{Plunatus\_563\_V1.fa.gz} & \emph{Phaseolus lunatus V1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Plunatus&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/P.lunatus\_V1/proteinas.fa.gz} &
+\texttt{Plunatus\_563\_V1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Phaseolus lunatus V1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Plunatus&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/P.lunatus\_V1/transcritos\_primarios.fa.gz} &
+\texttt{Plunatus\_563\_V1.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Phaseolus lunatus V1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Plunatus&phytozome_version=14}{Phytozome} \\
+\textbf{P.persica\_v2.1} & Anotación &
+\texttt{Genomas/P.persica\_v2.1/anotacion.gff3.gz} &
+\texttt{Ppersica\_298\_v2.1.gene.gff3.gz} & \emph{Prunus persica v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ppersica&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/P.persica\_v2.1/genoma.fa.gz} &
+\texttt{Ppersica\_298\_v2.0.softmasked.fa.gz} & \emph{Prunus persica
+v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ppersica&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/P.persica\_v2.1/proteinas.fa.gz} &
+\texttt{Ppersica\_298\_v2.1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Prunus persica v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ppersica&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/P.persica\_v2.1/transcritos\_primarios.fa.gz} &
+\texttt{Ppersica\_298\_v2.1.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Prunus persica v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Ppersica&phytozome_version=14}{Phytozome} \\
+\textbf{P.vulgaris\_v2.1} & Anotación &
+\texttt{Genomas/P.vulgaris\_v2.1/anotacion.gff3.gz} &
+\texttt{Pvulgaris\_442\_v2.1.gene.gff3.gz} & \emph{Phaseolus vulgaris
+v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Pvulgaris&phytozome_version=14&expanded=Phytozome-442}{Phytozome} \\
+& Genoma & \texttt{Genomas/P.vulgaris\_v2.1/genoma.fa.gz} &
+\texttt{Pvulgaris\_442\_v2.0.softmasked.fa.gz} & \emph{Phaseolus
+vulgaris v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Pvulgaris&phytozome_version=14&expanded=Phytozome-442}{Phytozome} \\
+& Proteínas & \texttt{Genomas/P.vulgaris\_v2.1/proteinas.fa.gz} &
+\texttt{Pvulgaris\_442\_v2.1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Phaseolus vulgaris v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Pvulgaris&phytozome_version=14&expanded=Phytozome-442}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/P.vulgaris\_v2.1/transcritos\_primarios.fa.gz} &
+\texttt{Pvulgaris\_442\_v2.1.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Phaseolus vulgaris v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Pvulgaris&phytozome_version=14&expanded=Phytozome-442}{Phytozome} \\
+\textbf{Q.rubra\_v2.1} & Anotación &
+\texttt{Genomas/Q.rubra\_v2.1/anotacion.gff3.gz} &
+\texttt{Qrubra\_687\_v2.1.gene.gff3.gz} & \emph{Quercus rubra v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Qrubra&phytozome_version=14&expanded=Phytozome-687}{Phytozome} \\
+& Genoma & \texttt{Genomas/Q.rubra\_v2.1/genoma.fa.gz} &
+\texttt{Qrubra\_687\_v2.0.softmasked.fa.gz} & \emph{Quercus rubra v2.1}
+&
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Qrubra&phytozome_version=14&expanded=Phytozome-687}{Phytozome} \\
+& Proteínas & \texttt{Genomas/Q.rubra\_v2.1/proteinas.fa.gz} &
+\texttt{Qrubra\_687\_v2.1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Quercus rubra v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Qrubra&phytozome_version=14&expanded=Phytozome-687}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/Q.rubra\_v2.1/transcritos\_primarios.fa.gz} &
+\texttt{Qrubra\_687\_v2.1.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Quercus rubra v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Qrubra&phytozome_version=14&expanded=Phytozome-687}{Phytozome} \\
+\textbf{R.argutus\_v1.2} & Anotación &
+\texttt{Genomas/R.argutus\_v1.2/anotacion.gff3.gz} &
+\texttt{Rargutus\_840\_v1.2.gene.gff3.gz} & \emph{Rubus argutus v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Rargutus&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/R.argutus\_v1.2/genoma.fa.gz} &
+\texttt{Rargutus\_840\_v1.2.softmasked.fa.gz} & \emph{Rubus argutus
+v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Rargutus&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/R.argutus\_v1.2/proteinas.fa.gz} &
+\texttt{Rargutus\_840\_v1.2.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Rubus argutus v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Rargutus&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/R.argutus\_v1.2/transcritos\_primarios.fa.gz} &
+\texttt{Rargutus\_840\_v1.2.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Rubus argutus v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Rargutus&phytozome_version=14}{Phytozome} \\
+\textbf{T.repens\_1.0} & Anotación &
+\texttt{Genomas/T.repens\_1.0/anotacion.gff3.gz} &
+\texttt{Trepens\_865\_1.0.gene.gff3.gz} & \emph{Trifolium repens 1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Trepens&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/T.repens\_1.0/genoma.fa.gz} &
+\texttt{Trepens\_865\_1.0.softmasked.fa.gz} & \emph{Trifolium repens
+1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Trepens&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/T.repens\_1.0/proteinas.fa.gz} &
+\texttt{Trepens\_865\_1.0.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Trifolium repens 1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Trepens&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/T.repens\_1.0/transcritos\_primarios.fa.gz} &
+\texttt{Trepens\_865\_1.0.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Trifolium repens 1.0} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Trepens&phytozome_version=14}{Phytozome} \\
+\textbf{V.unguiculata\_v1.2} & Anotación &
+\texttt{Genomas/V.unguiculata\_v1.2/anotacion.gff3.gz} &
+\texttt{Vunguiculata\_540\_v1.2.gene.gff3.gz} & \emph{Vigna unguiculata
+v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vunguiculata&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/V.unguiculata\_v1.2/genoma.fa.gz} &
+\texttt{Vunguiculata\_540\_v1.0.softmasked.fa.gz} & \emph{Vigna
+unguiculata v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vunguiculata&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/V.unguiculata\_v1.2/proteinas.fa.gz} &
+\texttt{Vunguiculata\_540\_v1.2.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Vigna unguiculata v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vunguiculata&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/V.unguiculata\_v1.2/transcritos\_primarios.fa.gz} &
+\texttt{Vunguiculata\_540\_v1.2.transcript\_primaryTranscriptOnly.fa.gz}
+& \emph{Vigna unguiculata v1.2} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vunguiculata&phytozome_version=14}{Phytozome} \\
+\textbf{V.vinifera\_v2.1} & Anotación &
+\texttt{Genomas/V.vinifera\_v2.1/anotacion.gff3.gz} &
+\texttt{Vvinifera\_457\_v2.1.gene.gff3.gz} & \emph{Vitis vinifera v2.1}
+&
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vvinifera&phytozome_version=14&expanded=Phytozome-457}{Phytozome} \\
+& Genoma & \texttt{Genomas/V.vinifera\_v2.1/genoma.fa.gz} &
+\texttt{Vvinifera\_457\_Genoscope.12X.fa.gz} & \emph{Vitis vinifera
+v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vvinifera&phytozome_version=14&expanded=Phytozome-457}{Phytozome} \\
+& Proteínas & \texttt{Genomas/V.vinifera\_v2.1/proteinas.fa.gz} &
+\texttt{Vvinifera\_457\_v2.1.protein\_primaryTranscriptOnly.fa.gz} &
+\emph{Vitis vinifera v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vvinifera&phytozome_version=14&expanded=Phytozome-457}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/V.vinifera\_v2.1/transcritos\_primarios.fa.gz} &
+\texttt{Vvinifera\_457\_v2.1.transcript\_primaryTranscriptOnly.fa.gz} &
+\emph{Vitis vinifera v2.1} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Vvinifera&phytozome_version=14&expanded=Phytozome-457}{Phytozome} \\
+\textbf{Z.mays\_v5.0.55} & Anotación &
+\texttt{Genomas/Z.mays\_v5.0.55/anotacion.gff3.gz} &
+\texttt{Zmays\_833\_Zm-B73-REFERENCE-NAM-5.0.55.gene.gff3.gz} &
+\emph{Zea mays Zm-B73-REFERENCE-NAM-5.0.55} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Zmays&phytozome_version=14}{Phytozome} \\
+& Genoma & \texttt{Genomas/Z.mays\_v5.0.55/genoma.fa.gz} &
+\texttt{Zmays\_833\_Zm-B73-REFERENCE-NAM-5.0.softmasked.fa.gz} &
+\emph{Zea mays Zm-B73-REFERENCE-NAM-5.0.55} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Zmays&phytozome_version=14}{Phytozome} \\
+& Proteínas & \texttt{Genomas/Z.mays\_v5.0.55/proteinas.fa.gz} &
+\texttt{Zmays\_833\_Zm-B73-REFERENCE-NAM-5.0.55.protein\_primaryTranscriptOnly.fa.gz}
+& \emph{Zea mays Zm-B73-REFERENCE-NAM-5.0.55} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Zmays&phytozome_version=14}{Phytozome} \\
+& Transcritos &
+\texttt{Genomas/Z.mays\_v5.0.55/transcritos\_primarios.fa.gz} &
+\texttt{Zmays\_833\_Zm-B73-REFERENCE-NAM-5.0.55.transcript\_primaryTranscriptOnly.fa.gz}
+& \emph{Zea mays Zm-B73-REFERENCE-NAM-5.0.55} &
+\href{https://data.jgi.doe.gov/refine-download/phytozome?organism=Zmays&phytozome_version=14}{Phytozome} \\
+\end{longtable}
+
+\subsection{4. Validación}\label{validaciuxf3n}
+
+\end{document}

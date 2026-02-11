@@ -1,0 +1,39 @@
+---
+title: "Pipeline de Análisis de Ortólogos"
+format: revealjs
+editor: visual
+---
+
+## Diagrama de Flujo
+
+```{mermaid}
+graph TD
+    A[genes_interes.csv] -->|01. Extraer Queries| B[Queries .fasta]
+    B -->|02. BLASTP| C[HITS_BLASTP_.csv]
+    B -->|03. TBLASTN| D[HITS_TBLASTN_.csv]
+    C -->|04. Procesar| E[MASTER_PROT_.csv]
+    D -->|04. Procesar| F[MASTER_ADN_.csv]
+    E -->|05. Figuras| G[Phylo_.pdf (Proteínas)]
+    F -->|05. Figuras| H[Phylo_.pdf (Nucleótidos)]
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style G fill:#dff,stroke:#333
+    style H fill:#dff,stroke:#333
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see <https://quarto.org/docs/presentations/>.
+
+## Bullets
+
+When you click the **Render** button a document will be generated that includes:
+
+-   Content authored with markdown
+-   Output from executable code
+
+## Code
+
+When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{}
+```

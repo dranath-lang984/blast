@@ -1,0 +1,15 @@
+
+
+#Copia a partir de aquí 
+if(nzchar(Sys.which("blastp"))) {
+  message("✅ ¡INSTALACIÓN CORRECTA! RStudio ya puede usar BLAST.")
+} else {
+  message("❌ ERROR: RStudio no encuentra BLAST. Revisa el Paso 3.")
+}
+#Hasta aquí 
+
+
+
+
+
+

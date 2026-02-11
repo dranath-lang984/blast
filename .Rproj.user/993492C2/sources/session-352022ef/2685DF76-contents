@@ -1,0 +1,94 @@
+
+
+
+
+
+# ==============================================================================
+# SCRIPT: Proyecto1_Extraer_Queries.R
+# DESC: Extrae proteínas específicas desde el repositorio local de Genomas
+#       usando un CSV de entrada seleccionado interactivamente.
+# ==============================================================================
+
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(Biostrings, fs, tidyverse, tools)
+
+# 1. CONFIGURACIÓN DE RUTAS INTERACTIVAS
+# ==============================================================================
+message(">>> 📂 Selecciona el archivo CSV con tus Genes de Interés...")
+path_csv <- file.choose()
+
+if (!file_exists(path_csv)) stop("❌ No se seleccionó ningún archivo.")
+
+# Leer CSV y detectar nombres
+df_genes <- read.csv(path_csv, stringsAsFactors = FALSE)
+# Aseguramos nombres de columnas estándar (puedes ajustar si tu CSV usa otros)
+colnames(df_genes) <- str_to_title(colnames(df_genes)) 
+
+# 2. CREACIÓN DE CARPETA DE RESULTADOS CON TIMESTAMP
+# ==============================================================================
+timestamp    <- format(Sys.time(), "%Y%m%d_%H%M%S")
+nombre_base  <- tools::file_path_sans_ext(basename(path_csv))
+dir_proyectos <- "results/Proyecto1_Extraer_Queries"
+dir_sesion   <- fs::path(dir_proyectos, paste0(nombre_base, "_", timestamp))
+
+if(!dir_exists(dir_sesion)) dir_create(dir_sesion, recurse = TRUE)
+
+DIR_GENOMAS <- "data/Genomas"
+
+# 3. FUNCIÓN DE EXTRACCIÓN MEJORADA
+# ==============================================================================
+extraer_proteina_query <- function(gene_id, carpeta_especie, folder_salida) {
+  
+  # Buscar archivo comprimido o plano
+  ruta_base <- fs::path(DIR_GENOMAS, carpeta_especie, "proteinas")
+  archivo_proteinas <- paste0(ruta_base, ".fa.gz")
+  if(!file_exists(archivo_proteinas)) archivo_proteinas <- paste0(ruta_base, ".fa")
+  
+  if(!file_exists(archivo_proteinas)) {
+    warning("⚠️ No se encontró archivo de proteínas para: ", carpeta_especie)
+    return(NULL)
+  }
+  
+  # Cargar base de datos de la especie
+  aa_set <- readAAStringSet(archivo_proteinas)
+  
+  # Buscar el ID (exacto al inicio del header)
+  hits <- grep(paste0("^", gene_id), names(aa_set))
+  
+  if(length(hits) == 0) {
+    message("   ❌ ID '", gene_id, "' no encontrado en ", carpeta_especie)
+    return(NULL)
+  }
+  
+  # Guardar FASTA individual
+  secuencia_final <- aa_set[hits[1]] # Seleccionamos la primera isoforma (canónica)
+  ruta_final <- fs::path(folder_salida, paste0(gene_id, "_Query.fasta"))
+  writeXStringSet(secuencia_final, ruta_final)
+  
+  return(TRUE)
+}
+
+# 4. EJECUCIÓN MASIVA
+# ==============================================================================
+message("🧬 Iniciando extracción de ", nrow(df_genes), " queries...")
+
+# Asumimos que el CSV tiene columnas: 'Geneid' y 'Especie'
+pb <- txtProgressBar(min = 0, max = nrow(df_genes), style = 3)
+
+results <- map2(df_genes$Geneid, df_genes$Especie, function(id, esp, i) {
+  setTxtProgressBar(pb, which(df_genes$Geneid == id))
+  extraer_proteina_query(id, esp, dir_sesion)
+})
+
+close(pb)
+
+message("\n✅ PROCESO COMPLETADO")
+message("📂 Tus Queries están en: ", dir_sesion)
+
+
+
+
+
+
+
+

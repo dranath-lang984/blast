@@ -1,0 +1,133 @@
+
+# Registro de Datos para la Estandarización
+
+**Proyecto:** Obtención de Metadatos de Genomas  
+**Fuente de Datos:** [Phytozome v13/v14](https://phytozome-next.jgi.doe.gov/) y [Medicago Hapmap](http://www.medicagohapmap.org/)  
+**Última actualización:** 06-02-2026  
+**Autor:** tom thunder (@kostik1942)  
+
+---
+
+## 1. Protocolo de Obtención
+Los datos crudos se descargan manualmente de Phytozome y se almacenan en la carpeta con la ruta `data/Phytozome_bruto`. 
+
+**Reglas de Integridad:**
+1.  **Inmutabilidad:** **No se debe modificar** el nombre original del archivo descargado para preservar la trazabilidad de la versión. 
+2.  **Verificación:** Post-descarga, calcula checksums (e.g., via `md5sum` o `tools::md5sum()` en R) y compáralos con los proporcionados por Phytozome.
+
+## 2. Estructura de Directorios Generada
+El script de organización procesa los archivos crudos y genera carpetas por especie. Dentro de cada carpeta, el script asegura que existan **ambas versiones** del archivo: la comprimida (`.gz`) para almacenamiento y la descomprimida para análisis.
+
+
+
+## 3. Tabla de Mapeo y Rutas Finales
+Esta tabla es la fuente de verdad del proyecto. Relaciona el archivo original descargado con su ubicación final y nombre estandarizado.
+
+**Nota:** En la columna "Ruta Estandarizada", se lista la versión `.gz`, pero el sistema también contiene la versión descomprimida (ej. `.fa`) en la misma ruta.
+
+| Carpeta Especie | Tipo de Archivo | Ruta y Nombre Estandarizado (Final) | Archivo Original (Phytozome/Fuente) | Versión Detectada |
+| :--- | :--- | :--- | :--- | :--- |
+| **A.hypogaea_v1.0** | Anotación | `Genomas/A.hypogaea_v1.0/anotacion.gff3.gz` | `Ahypogaea_530_v1.0.gene.gff3.gz` | v1.0 (Phytozome tiene v1.3) |
+| | Genoma | `Genomas/A.hypogaea_v1.0/genoma.fa.gz` | `Ahypogaea_530_v1.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/A.hypogaea_v1.0/proteinas.fa.gz` | `Ahypogaea_530_v1.0.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/A.hypogaea_v1.0/transcritos_primarios.fa.gz` | `Ahypogaea_530_v1.0.transcript_primaryTranscriptOnly.fa.gz` | |
+| **A.thaliana_Araport11** | Anotación | `Genomas/A.thaliana_Araport11/anotacion.gff3.gz` | `Athaliana_447_Araport11.gene.gff3.gz` | Araport11 |
+| | Genoma | `Genomas/A.thaliana_Araport11/genoma.fa.gz` | `Athaliana_447_TAIR10.fa.gz` | |
+| | Proteínas | `Genomas/A.thaliana_Araport11/proteinas.fa.gz` | `Athaliana_447_Araport11.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/A.thaliana_Araport11/transcritos_primarios.fa.gz` | `Athaliana_447_Araport11.transcript_primaryTranscriptOnly.fa.gz` | |
+| **C.arietinum_v1.0** | Anotación | `Genomas/C.arietinum_v1.0/anotacion.gff3.gz` | `Carietinum_492_v1.0.gene.gff3.gz` | *No encontrada (Verificar)* |
+| | Genoma | `Genomas/C.arietinum_v1.0/genoma.fa.gz` | `Carietinum_492_v1.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/C.arietinum_v1.0/proteinas.fa.gz` | `Carietinum_492_v1.0.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/C.arietinum_v1.0/transcritos_primarios.fa.gz` | `Carietinum_492_v1.0.transcript_primaryTranscriptOnly.fa.gz` | |
+| **C.canadensis_V3.1** | Anotación | `Genomas/C.canadensis_V3.1/anotacion.gff3.gz` | `Ccanadensis_705_V3.1.gene.gff3.gz` | V3.1 |
+| | Genoma | `Genomas/C.canadensis_V3.1/genoma.fa.gz` | `Ccanadensis_705_V3.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/C.canadensis_V3.1/proteinas.fa.gz` | `Ccanadensis_705_V3.1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/C.canadensis_V3.1/transcritos_primarios.fa.gz` | `Ccanadensis_705_V3.1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **C.sativus_v1.0** | Anotación | `Genomas/C.sativus_v1.0/anotacion.gff3.gz` | `Csativus_122_v1.0.gene.gff3.gz` | *No encontrada (Verificar)* |
+| | Genoma | `Genomas/C.sativus_v1.0/genoma.fa.gz` | `Csativus_122_v1.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/C.sativus_v1.0/proteinas.fa.gz` | `Csativus_122_v1.0.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/C.sativus_v1.0/transcritos_primarios.fa.gz` | `Csativus_122_v1.0.transcript_primaryTranscriptOnly.fa.gz` | |
+| **F.vesca_v4.0.a2** | Anotación | `Genomas/F.vesca_v4.0.a2/anotacion.gff3.gz` | `Fvesca_677_v4.0.a2.gene.gff3.gz` | v4.0.a2 |
+| | Genoma | `Genomas/F.vesca_v4.0.a2/genoma.fa.gz` | `Fvesca_677_v4.0.a1.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/F.vesca_v4.0.a2/proteinas.fa.gz` | `Fvesca_677_v4.0.a2.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/F.vesca_v4.0.a2/transcritos_primarios.fa.gz` | `Fvesca_677_v4.0.a2.transcript_primaryTranscriptOnly.fa.gz` | |
+| **G.max_Wm82.a4.v1** | Anotación | `Genomas/G.max_Wm82.a4.v1/anotacion.gff3.gz` | `Gmax_508_Wm82.a4.v1.gene.gff3.gz` | Wm82.a6.v1 (Actualizada) |
+| | Genoma | `Genomas/G.max_Wm82.a4.v1/genoma.fa.gz` | `Gmax_508_v4.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/G.max_Wm82.a4.v1/proteinas.fa.gz` | `Gmax_508_Wm82.a4.v1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/G.max_Wm82.a4.v1/transcritos_primarios.fa.gz` | `Gmax_508_Wm82.a4.v1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **L.japonicus_Lj1.0v1** | Anotación | `Genomas/L.japonicus_Lj1.0v1/anotacion.gff3.gz` | `Ljaponicus_571_Lj1.0v1.gene.gff3.gz` | Lj1.0v1 |
+| | Genoma | `Genomas/L.japonicus_Lj1.0v1/genoma.fa.gz` | `Ljaponicus_571_Lj1.0.fa.gz` | |
+| | Proteínas | `Genomas/L.japonicus_Lj1.0v1/proteinas.fa.gz` | `Ljaponicus_571_Lj1.0v1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/L.japonicus_Lj1.0v1/transcritos_primarios.fa.gz` | `Ljaponicus_571_Lj1.0v1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **M.truncatula_Mt4.0v1** | Anotación | `Genomas/M.truncatula_Mt4.0v1/anotacion.gff3.gz` | `Mtruncatula_285_Mt4.0v1.gene.gff3.gz` | Mt4.0 |
+| | Genoma | `Genomas/M.truncatula_Mt4.0v1/genoma.fa.gz` | `Mtruncatula_285_Mt4.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/M.truncatula_Mt4.0v1/proteinas.fa.gz` | `Mtruncatula_285_Mt4.0v1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/M.truncatula_Mt4.0v1/transcritos_primarios.fa.gz` | `Mtruncatula_285_Mt4.0v1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **M.truncatula_A17_v5.0** | Anotación | `Genomas/M.truncatula_A17_v5.0/anotacion.gff3.gz` | `MtrunA17r5.0-ANR-EGN-r1.9.gff3` | r5.0-ANR (RefSeq) |
+| | Genoma | `Genomas/M.truncatula_A17_v5.0/genoma.fa.gz` | `MtrunA17r5.0-20161119-ANR.genome.fasta` | |
+| | Proteínas | `Genomas/M.truncatula_A17_v5.0/proteinas.fa.gz` | `MtrunA17r5.0-ANR-EGN-r1.9.prot.fasta` | |
+| | Transcritos | `Genomas/M.truncatula_A17_v5.0/transcritos_primarios.fa.gz` | `MtrunA17r5.0-ANR-EGN-r1.9.mrna.fasta` | |
+| **O.sativa_v7.0** | Anotación | `Genomas/O.sativa_v7.0/anotacion.gff3.gz` | `Osativa_323_v7.0.gene.gff3.gz` | *No encontrada (Verificar)* |
+| | Genoma | `Genomas/O.sativa_v7.0/genoma.fa.gz` | `Osativa_323_v7.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/O.sativa_v7.0/proteinas.fa.gz` | `Osativa_323_v7.0.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/O.sativa_v7.0/transcritos_primarios.fa.gz` | `Osativa_323_v7.0.transcript_primaryTranscriptOnly.fa.gz` | |
+| **P.lunatus_V1** | Anotación | `Genomas/P.lunatus_V1/anotacion.gff3.gz` | `Plunatus_563_V1.gene.gff3.gz` | V1 |
+| | Genoma | `Genomas/P.lunatus_V1/genoma.fa.gz` | `Plunatus_563_V1.fa.gz` | |
+| | Proteínas | `Genomas/P.lunatus_V1/proteinas.fa.gz` | `Plunatus_563_V1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/P.lunatus_V1/transcritos_primarios.fa.gz` | `Plunatus_563_V1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **P.persica_v2.1** | Anotación | `Genomas/P.persica_v2.1/anotacion.gff3.gz` | `Ppersica_298_v2.1.gene.gff3.gz` | *No encontrada (Verificar)* |
+| | Genoma | `Genomas/P.persica_v2.1/genoma.fa.gz` | `Ppersica_298_v2.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/P.persica_v2.1/proteinas.fa.gz` | `Ppersica_298_v2.1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/P.persica_v2.1/transcritos_primarios.fa.gz` | `Ppersica_298_v2.1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **P.vulgaris_v2.1** | Anotación | `Genomas/P.vulgaris_v2.1/anotacion.gff3.gz` | `Pvulgaris_442_v2.1.gene.gff3.gz` | *No encontrada (Verificar)* |
+| | Genoma | `Genomas/P.vulgaris_v2.1/genoma.fa.gz` | `Pvulgaris_442_v2.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/P.vulgaris_v2.1/proteinas.fa.gz` | `Pvulgaris_442_v2.1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/P.vulgaris_v2.1/transcritos_primarios.fa.gz` | `Pvulgaris_442_v2.1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **Q.rubra_v2.1** | Anotación | `Genomas/Q.rubra_v2.1/anotacion.gff3.gz` | `Qrubra_687_v2.1.gene.gff3.gz` | v2.1 |
+| | Genoma | `Genomas/Q.rubra_v2.1/genoma.fa.gz` | `Qrubra_687_v2.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/Q.rubra_v2.1/proteinas.fa.gz` | `Qrubra_687_v2.1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/Q.rubra_v2.1/transcritos_primarios.fa.gz` | `Qrubra_687_v2.1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **R.argutus_v1.2** | Anotación | `Genomas/R.argutus_v1.2/anotacion.gff3.gz` | `Rargutus_840_v1.2.gene.gff3.gz` | v1.2 (Nov 2025) |
+| | Genoma | `Genomas/R.argutus_v1.2/genoma.fa.gz` | `Rargutus_840_v1.2.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/R.argutus_v1.2/proteinas.fa.gz` | `Rargutus_840_v1.2.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/R.argutus_v1.2/transcritos_primarios.fa.gz` | `Rargutus_840_v1.2.transcript_primaryTranscriptOnly.fa.gz` | |
+| **T.repens_1.0** | Anotación | `Genomas/T.repens_1.0/anotacion.gff3.gz` | `Trepens_865_1.0.gene.gff3.gz` | 1.0 (Oct 2025) |
+| | Genoma | `Genomas/T.repens_1.0/genoma.fa.gz` | `Trepens_865_1.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/T.repens_1.0/proteinas.fa.gz` | `Trepens_865_1.0.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/T.repens_1.0/transcritos_primarios.fa.gz` | `Trepens_865_1.0.transcript_primaryTranscriptOnly.fa.gz` | |
+| **V.unguiculata_v1.2** | Anotación | `Genomas/V.unguiculata_v1.2/anotacion.gff3.gz` | `Vunguiculata_540_v1.2.gene.gff3.gz` | v1.2 |
+| | Genoma | `Genomas/V.unguiculata_v1.2/genoma.fa.gz` | `Vunguiculata_540_v1.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/V.unguiculata_v1.2/proteinas.fa.gz` | `Vunguiculata_540_v1.2.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/V.unguiculata_v1.2/transcritos_primarios.fa.gz` | `Vunguiculata_540_v1.2.transcript_primaryTranscriptOnly.fa.gz` | |
+| **V.vinifera_v2.1** | Anotación | `Genomas/V.vinifera_v2.1/anotacion.gff3.gz` | `Vvinifera_457_v2.1.gene.gff3.gz` | *No encontrada (Verificar)* |
+| | Genoma | `Genomas/V.vinifera_v2.1/genoma.fa.gz` | `Vvinifera_457_Genoscope.12X.fa.gz` | |
+| | Proteínas | `Genomas/V.vinifera_v2.1/proteinas.fa.gz` | `Vvinifera_457_v2.1.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/V.vinifera_v2.1/transcritos_primarios.fa.gz` | `Vvinifera_457_v2.1.transcript_primaryTranscriptOnly.fa.gz` | |
+| **Z.mays_v5.0.55** | Anotación | `Genomas/Z.mays_v5.0.55/anotacion.gff3.gz` | `Zmays_833_Zm-B73-REFERENCE-NAM-5.0.55.gene.gff3.gz` | v5.0.55 |
+| | Genoma | `Genomas/Z.mays_v5.0.55/genoma.fa.gz` | `Zmays_833_Zm-B73-REFERENCE-NAM-5.0.softmasked.fa.gz` | |
+| | Proteínas | `Genomas/Z.mays_v5.0.55/proteinas.fa.gz` | `Zmays_833_Zm-B73-REFERENCE-NAM-5.0.55.protein_primaryTranscriptOnly.fa.gz` | |
+| | Transcritos | `Genomas/Z.mays_v5.0.55/transcritos_primarios.fa.gz` | `Zmays_833_Zm-B73-REFERENCE-NAM-5.0.55.transcript_primaryTranscriptOnly.fa.gz` | |
+
+## 4. Validación y Actualizaciones
+- **Checksums**: Calcular MD5 para cada archivo post-descarga (e.g., en R: `tools::md5sum("path/to/file.gz")`).
+- **Chequeo de Updates**: Usa un script R con `httr` o BioMart para query Phytozome periódicamente. Phytozome v14 incluye updates en homología (DIAMOND vs. BLASTP), lo cual podría impactar análisis de ortólogos.
+- **Limitaciones**: Algunas especies podrían no estar en v14; considera pan-genomas (e.g., CowpeaPan para Vigna) para robustez.
+
+## 5. Integración con Pipeline
+Este registro se utiliza para alimentar los scripts de análisis. Las rutas especificadas en la columna "Ruta y Nombre Estandarizado" deben ser las utilizadas en `scripts/01_Extraer_Queries.R` y subsiguientes.
+
+
+
+
+Los archivos renombrados como "anotacion.gff3.gz": Estos archivos contienen la anotación estructural y funcional del genoma en formato GFF3 (General Feature Format 3). Incluyen metadatos de posiciones exactas de genes, exones, regiones codificantes (CDS), transcritos (mRNA), identificadores de genes (como los locus), nombres funcionales, términos de Gene Ontology (GO), dominios proteicos (PFAM), etc. Esta informacion permite mapear la arquitectura genómica y hacer analisis funcional. 
+ 
+ -Los archivos renombrados como "genoma.fa.gz": Estos archivos contienen la secuencia integra del genoma en formato FASTA (típicamente softmasked). Incluye todos los cromosomas y scaffolds, con intrones, exones, regiones intergénicas, promotores, enhancers y elementos no codificantes que sirven como referencia para extraer subsecuencias específicas por coordenadas (como regiones promotoras)
+ 
+ -Los archivos renombrados como "proteinas.fa.gz": Estos archivos contienen las secuencias de aminoacídicas de proteínas (solo los transcritos principales, evitando isoforms alternativos) en formato FASTA. Incluyen IDs y sus descripciones funcionales. Es útil para analisis de similitud evolutiva a nivel aminoacido (BLASTp), construcción de árboles filogenéticos (e.g., con IQ-TREE o PhyML), predicción de estructuras (AlphaFold), o análisis de dominios (HMMER)
+ 
+ -Los archivos renombrados como "transcritos_primarios.fa.gz": Estos archivos contienen las secuencias nucleotídicas de transcritos primarios maduros (cDNA, con exones spliced y UTRs) en formato FASTA. El transcriptoma codificante es útil para analisis de similitud a nivel nucleotídico (BLASTn), alineamientos de secuencias (Clustal Omega)
+
+
+
+
+

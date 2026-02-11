@@ -1,0 +1,63 @@
+
+
+# Guía de Instalación y Configuración de NCBI BLAST+
+
+Para los scripts de este proyecto de R funcionen, cada computadora necesita tener correctamente instalado BLAST+ (Basic Local Alignment Search Tool ). Sigue **exactamente** estos pasos para instalarlo y conectarlo con RStudio.
+
+---
+
+## Paso 1: Descarga Oficial
+
+1.  Busca en el navegador "Index of blast executables" que es el sitio oficial de descargas del NCBI:
+    * Para ir al sitio de descargas y documentación de BLAST+ puedes hacer **[click aquí](https://blast.ncbi.nlm.nih.gov/doc/blast-help/downloadblastdata.html)**. Si eliges este opcion tienes que hacer clic en el inlace `https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/`
+    
+![Captura de pantalla de la pagina de documentación de BLAST+_NCBI. Has clic en el enlace remarcado](img/blast_download.png)
+    * Para ir directamente al sitio de descargas BLAST+ puedes hacer **[click aquí](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)**
+2.  Busca la versión más reciente que termine en **`-win64.exe`** (para Windows).
+3.  Haz clic para descargar.
+
+![Captura de pantalla de la lista de archivos NCBI resaltando el .exe](img/blast_download.png)
+
+---
+
+## Paso 2: Instalación
+
+1.  Ejecuta el archivo `.exe` que descargaste.
+2.  Acepta los términos y condiciones.
+3.  **¡IMPORTANTE!** Fíjate bien en la ruta de instalación (Installation Directory). Por defecto suele ser:
+    * `C:\Program Files\NCBI\blast-2.16.0+` (o tu versión actual).
+    * No cambies nada, solo haz clic en **Install** y luego **Close**.
+
+![Captura del instalador mostrando la ruta por defecto](img/blast_install_path.png)
+
+---
+
+## Paso 3: Configuración del PATH (El Paso Crítico) 🚨
+
+Para que RStudio pueda "ver" a BLAST, debemos decirle a Windows dónde está escondido.
+
+1.  Presiona la tecla **Windows** y escribe: **`Variables de entorno`**.
+2.  Selecciona la opción: **"Editar las variables de entorno del sistema"**.
+3.  Haz clic en el botón **"Variables de entorno..."** (abajo a la derecha).
+4.  En el cuadro de abajo ("Variables del sistema"), busca la fila llamada **`Path`** y haz doble clic sobre ella (o clic en "Editar").
+5.  Haz clic en el botón **"Nuevo"** (a la derecha) y pega la ruta a la carpeta `bin` de tu instalación. Debería verse así:
+    * `C:\Program Files\NCBI\blast-2.16.0+\bin`
+    * *(Nota: Asegúrate de que termine en `\bin`).*
+6.  Haz clic en **Aceptar** en todas las ventanas para guardar.
+
+![Captura de pantalla editando la variable Path en Windows](img/blast_env_var.png)
+
+---
+
+## Paso 4: Verificación Final
+
+1.  **Reinicia RStudio** (ciérralo y ábrelo de nuevo) para que cargue la nueva configuración.
+2.  Copia y pega este código en tu consola para verificar:
+
+```r
+if(nzchar(Sys.which("blastp"))) {
+  message("✅ ¡INSTALACIÓN CORRECTA! RStudio ya puede usar BLAST.")
+} else {
+  message("❌ ERROR: RStudio no encuentra BLAST. Revisa el Paso 3.")
+}
+
